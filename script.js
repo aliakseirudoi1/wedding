@@ -21,7 +21,7 @@ const CONFIG = {
     ['22:30', 'Танцы и диджей', 'dance'],
   ],
 
-  drinks: ['Шампанское', 'Белое вино', 'Красное вино', 'Водка', 'Коньяк', 'Виски', 'Только безалкогольные'],
+  drinks: ['Шампанское', 'Белое вино', 'Красное вино', 'Водка', 'Коньяк', 'Виски', 'Коктейли от бармена', 'Только безалкогольные'],
 
   // Дресс-код: кружки тканей из папки assets/dress
   dressWomen: [
@@ -82,7 +82,8 @@ const CONFIG = {
   $('dress-women').innerHTML = fab(CONFIG.dressWomen);
   $('dress-men').innerHTML = fab(CONFIG.dressMen);
   $('drinks').innerHTML = CONFIG.drinks
-    .map((d, i) => `<label${i === CONFIG.drinks.length - 1 ? ' class="wide"' : ''}><input type="checkbox" name="drinks" id="drink-${i}" value="${esc(d)}"> ${esc(d)}</label>`).join('');
+    .map((d, i) => `<label><input type="checkbox" name="drinks" id="drink-${i}" value="${esc(d)}"> ${esc(d)}</label>`).join('')
+    + '<label><input type="checkbox" id="drink-own"> Свой вариант</label>';
 
   // Фото площадки плавно отдаляется при прокрутке
   const venue = $('place');
@@ -135,8 +136,16 @@ const CONFIG = {
   const msg = $('msg');
   const drinksBox = $('drinks-box');
   const say = (text, err) => { msg.textContent = text; msg.classList.toggle('err', !!err); };
-  form.addEventListener('change', () => {
+  const send = $('send');
+  const ownBox = $('own-box');
+  const sync = () => {
     drinksBox.hidden = $('come-no').checked;
+    ownBox.hidden = !$('drink-own').checked;
+    send.textContent = $('come-yes').checked ? 'Я приду!' : 'Отправить ответ';
+  };
+  form.addEventListener('change', (e) => {
+    sync();
+    if (e.target.id === 'drink-own' && e.target.checked) $('g-own').focus();
   });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -144,14 +153,16 @@ const CONFIG = {
     const attend = form.querySelector('input[name=attend]:checked');
     if (!name) { say('Пожалуйста, напишите имя и фамилию', true); $('g-name').focus(); return; }
     if (!attend) { say('Пожалуйста, отметьте, сможете ли вы прийти', true); return; }
+    const own = $('drink-own').checked ? $('g-own').value.trim() : '';
     const drinks = attend.value === 'Да'
-      ? [...form.querySelectorAll('input[name=drinks]:checked')].map((x) => x.value).join(', ')
+      ? [...form.querySelectorAll('input[name=drinks]:checked')].map((x) => x.value)
+        .concat(own ? [`Свой вариант: ${own}`] : []).join(', ')
       : '';
     if (!CONFIG.rsvpUrl) {
       say('Анкета пока работает в демо-режиме: ответ никуда не отправлен');
       return;
     }
-    const btn = $('send');
+    const btn = send;
     btn.disabled = true;
     say('Отправляем…');
     try {
@@ -161,7 +172,7 @@ const CONFIG = {
         body: new URLSearchParams({ name, attend: attend.value, drinks }),
       });
       form.reset();
-      drinksBox.hidden = false;
+      sync();
       say(attend.value === 'Да' ? 'Спасибо! Будем очень ждать вас' : 'Спасибо, что ответили! Нам будет вас не хватать');
     } catch {
       say('Не получилось отправить. Проверьте интернет и попробуйте ещё раз', true);

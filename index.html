@@ -108,24 +108,31 @@
     <svg class="edge bot" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22H400V12L387 7 375 13 362 8 350 14 337 9 325 15 312 8 300 13 287 7 275 14 262 9 250 15 237 8 225 13 212 7 200 14 187 9 175 15 162 8 150 13 137 7 125 14 112 9 100 15 87 8 75 13 62 7 50 14 37 9 25 15 12 8 0 13Z"/></svg>
   </section>
 
-  <section id="rsvp">
-    <h2 class="tt">Анкета<span>Анкета</span></h2>
-    <p>Пожалуйста, ответьте до <span class="ghost">даты, которую уточним</span></p>
-    <form class="f" id="rsvp-form" novalidate>
-      <label class="field">
-        <span class="q">Ваше имя и фамилия</span>
-        <input type="text" id="g-name" name="name" autocomplete="name" required>
+  <section id="rsvp" class="rs">
+    <div class="rs-sm">Анкета гостя</div>
+    <h2 class="rs-title">Пожалуйста, подтвердите своё присутствие</h2>
+    <p class="rs-date">до <span>даты, которую уточним</span></p>
+    <form class="rs-form" id="rsvp-form" novalidate>
+      <label class="rs-field">
+        <span class="sr">Ваше имя и фамилия</span>
+        <input type="text" id="g-name" name="name" autocomplete="name" placeholder="Ваше имя и фамилия" required>
       </label>
-      <fieldset>
-        <legend class="q">Сможете ли вы прийти?</legend>
-        <label><input type="radio" name="attend" id="come-yes" value="Да"> С радостью приду</label>
-        <label><input type="radio" name="attend" id="come-no" value="Нет"> К сожалению, не смогу</label>
+      <fieldset class="rs-set">
+        <legend>Сможете ли вы прийти?</legend>
+        <div class="rs-seg">
+          <label><input type="radio" name="attend" id="come-yes" value="Да"><span>С радостью приду</span></label>
+          <label><input type="radio" name="attend" id="come-no" value="Нет"><span>Не смогу</span></label>
+        </div>
       </fieldset>
-      <fieldset id="drinks-box">
-        <legend class="q">Что предпочитаете из напитков?</legend>
-        <div class="dr" id="drinks"></div>
+      <fieldset class="rs-set" id="drinks-box">
+        <legend>Что предпочитаете из напитков?</legend>
+        <div class="dr rs-chips" id="drinks"></div>
+        <label class="rs-field rs-own" id="own-box" hidden>
+          <span class="sr">Свой вариант напитка</span>
+          <input type="text" id="g-own" name="own" maxlength="120" placeholder="Напишите, что вы предпочитаете">
+        </label>
       </fieldset>
-      <button class="btn fill" type="submit" id="send">Отправить</button>
+      <button class="pill rs-send" type="submit" id="send">Отправить ответ</button>
       <p class="msg" id="msg" aria-live="polite"></p>
     </form>
   </section>
