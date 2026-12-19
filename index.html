@@ -9,7 +9,25 @@
 <meta property="og:description" content="Приглашаем вас на нашу свадьбу">
 <meta name="theme-color" content="#ede2d4">
 <link rel="preload" href="assets/fonts/great-vibes.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<script>
+  // Высота первого экрана задаётся один раз, до отрисовки. Встроенные браузеры
+  // (Telegram, Instagram) и Safari меняют высоту окна при прокрутке, из-за этого фото дёргалось.
+  (function () {
+    var d = document.documentElement;
+    var set = function () {
+      var h = Math.max(window.innerHeight || 0, d.clientHeight || 0);
+      if (h > 300) d.style.setProperty('--hero-h', h + 'px');
+    };
+    set();
+    if (!d.style.getPropertyValue('--hero-h')) window.addEventListener('load', set, { once: true });
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(orientation: landscape)');
+      var re = function () { setTimeout(set, 300); };
+      if (mq.addEventListener) mq.addEventListener('change', re); else if (mq.addListener) mq.addListener(re);
+    }
+  })();
+</script>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -156,6 +174,6 @@
 </button>
 <audio id="audio" src="assets/music.mp3" preload="none" loop></audio>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

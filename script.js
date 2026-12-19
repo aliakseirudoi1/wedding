@@ -203,17 +203,6 @@ const CONFIG = {
     mus.setAttribute('aria-label', on ? 'Выключить музыку' : 'Включить музыку');
   });
 
-  // Высота первого экрана фиксируется один раз: в Safari на iPhone панель браузера
-  // сворачивается при прокрутке, и без этого фото «переобрезается» и дёргается
-  let heroW = 0;
-  const fixHero = () => {
-    if (innerWidth === heroW) return;
-    heroW = innerWidth;
-    document.documentElement.style.setProperty('--hero-h', `${innerHeight}px`);
-  };
-  fixHero();
-  addEventListener('resize', fixHero);
-
   // Меню
   const burger = $('burger');
   const setMenu = (on) => {
