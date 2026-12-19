@@ -1,12 +1,12 @@
-/* Цвета сайта. Акцент (--ac) меняется здесь, в одном месте. */
+/* Цвета сайта: кофейно-молочная гамма. Акцент (--ac) меняется здесь, в одном месте. */
 :root {
   color-scheme: light;
-  --paper: #fffdfb;
-  --cover: #f6e9e9;
-  --ink: #2b2523;
-  --mute: #8b827d;
-  --line: #e4ddd6;
-  --ac: #8e1b2c;
+  --paper: #fbf7f1;
+  --cover: #ede2d4;
+  --ink: #3b2a22;
+  --mute: #8c7a6d;
+  --line: #e6dacb;
+  --ac: #6f4a36;
   --serif: "Cormorant Garamond", Georgia, serif;
   --script: "Great Vibes", "Marck Script", cursive;
 }
