@@ -307,6 +307,28 @@ section.rs { gap: 10px; }
 .cd small { font-size: 12px; color: var(--mute); }
 .bye { font-size: 56px; line-height: 1; color: var(--ac); margin-top: 20px; }
 
+/* Финал: отсчёт и фото «До встречи с любовью» */
+section.fin { align-items: center; text-align: center; gap: 16px; padding: 64px 28px 0; margin-bottom: -40px; }
+.fin-sm { margin: 0; font: 500 13px/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: #cdbcab; }
+.fin .cd { gap: 8px; }
+.fin .cd .hb { width: 70px; height: 64px; color: #f1e7dc; }
+.fin .cd svg path { fill: none; stroke: #f1e7dc; stroke-width: 1; }
+.fin .cd strong { font: 400 26px/1 var(--serif); margin-top: -6px; }
+.fin .cd small { font: 400 15px/1 var(--serif); color: #cdbcab; }
+.fin-photo { position: relative; align-self: stretch; margin: 18px -28px 0; height: min(130vw, 620px); overflow: hidden; }
+.fin-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; transform: scale(1.08); transition: transform 3s ease-out; }
+.fin-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#2a201b00 45%, #2a201bee 100%); }
+.fin-bye { position: absolute; z-index: 1; left: 0; right: 0; bottom: 44px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.fin-script { font: 400 clamp(54px, 15vw, 72px)/.95 var(--script); color: #f6efe6; text-shadow: 0 2px 20px #0008; }
+.fin-script span { display: inline-block; margin-left: 1.2em; }
+.fin-names { font: 400 13px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; color: #e8dccf; }
+.fin-bye > * { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; }
+.fin-bye > :nth-child(2) { transition-delay: .5s; }
+.fin.on .fin-bye > * { opacity: 1; transform: none; }
+.fin.on .fin-photo img { transform: none; }
+@media (min-width: 960px) { section.fin { margin-bottom: -60px; padding: 80px 56px 0; } .fin-photo { margin: 22px -56px 0; height: 600px; } }
+@media (prefers-reduced-motion: reduce) { .fin-bye > *, .fin-photo img { transition: none; opacity: 1; transform: none; } }
+
 /* Музыка */
 .mus {
   position: fixed;

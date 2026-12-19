@@ -106,6 +106,13 @@ const CONFIG = {
   }), { threshold: 0.25 });
   detSeen.observe(det);
 
+  // Финальное фото и надпись проявляются в конце страницы
+  const fin = $('final');
+  const finSeen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { fin.classList.add('on'); finSeen.disconnect(); }
+  }), { threshold: 0.3 });
+  finSeen.observe(fin);
+
   // Карта
   if (CONFIG.mapUrl.startsWith('https://')) {
     const m = $('map-btn');

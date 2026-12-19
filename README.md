@@ -13,6 +13,7 @@
 | `assets/couple.jpg` | Фото пары на первом экране |
 | `assets/plan-bg.jpg` | Чёрно-белое фото на фоне «Плана дня» |
 | `assets/details-bg.jpg` | Чёрно-белое фото в блоке «Детали» |
+| `assets/final-bg.jpg` | Чёрно-белое фото в финале «До встречи с любовью» |
 | `assets/venue.jpg` | Фото площадки (сейчас заглушка) |
 | `assets/dress/` | Кружки тканей для дресс-кода |
 | `assets/fonts/` | Шрифты Great Vibes, Cormorant Garamond, Montserrat (лицензия OFL), без Google Fonts |
