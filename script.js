@@ -9,15 +9,16 @@ const CONFIG = {
   // Ссылка «Открыть на карте». Пока пусто, кнопка неактивна.
   mapUrl: '',
 
+  // Время, событие, иконка: welcome, rings, photo, food, bar, cake, sunset, dance
   plan: [
-    ['14:00', 'Велком-зона'],
-    ['14:30', 'Свадебная церемония'],
-    ['15:00', 'Фото с гостями и подарки'],
-    ['15:30', 'Банкет и программа'],
-    ['16:00', 'Лаунж-зоны и бар'],
-    ['21:00', 'Торт'],
-    ['22:00', 'События на закате'],
-    ['22:30', 'Танцы и диджей'],
+    ['14:00', 'Велком-зона', 'welcome'],
+    ['14:30', 'Свадебная церемония', 'rings'],
+    ['15:00', 'Фото с гостями и подарки', 'photo'],
+    ['15:30', 'Банкет и программа', 'food'],
+    ['16:00', 'Лаунж-зоны и бар', 'bar'],
+    ['21:00', 'Торт', 'cake'],
+    ['22:00', 'События на закате', 'sunset'],
+    ['22:30', 'Танцы и диджей', 'dance'],
   ],
 
   drinks: ['Шампанское', 'Белое вино', 'Красное вино', 'Водка', 'Коньяк', 'Виски', 'Только безалкогольные'],
@@ -59,8 +60,23 @@ const CONFIG = {
   invSeen.observe(inv);
 
   // План дня, палитра, напитки
+  const ICONS = {
+    welcome: '<path d="M8 3h8l-.8 6.2a3.2 3.2 0 0 1-6.4 0zM12 12.5V20M8.5 20.5h7M8.6 6.5h6.8"/>',
+    rings: '<circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="M9 9.5l-1.6-2.3L9 5l1.6 2.2z"/>',
+    photo: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.6h4.8L16 7"/><circle cx="12" cy="13.5" r="3.6"/>',
+    food: '<path d="M6 3v5a2 2 0 0 0 4 0V3M8 3v18M16.5 21V3c-2 1.6-3 4.4-3 8h3"/>',
+    bar: '<path d="M5 5h14l-7 8zM12 13v7M8.5 20.5h7M15.5 5l2.5-2.5M7.5 7.8h9"/>',
+    cake: '<path d="M4 20.5h16M5 20.5v-7h14v7M7 13.5v-4h10v4M12 9.5V7"/><path d="M12 7c-1.2-.9-1-2.5 0-4 1 1.5 1.2 3.1 0 4z"/><path d="M5 16.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0"/>',
+    sunset: '<path d="M3 17.5h18M6 20.5h12M7 17.5a5 5 0 0 1 10 0M12 5v3M5.2 10.7l1.8 1.5M18.8 10.7 17 12.2"/>',
+    dance: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M9 9l10-2"/>'
+  };
   $('plan-list').innerHTML = CONFIG.plan
-    .map(([t, n]) => `<li><span class="t">${esc(t)}</span><span class="n">${esc(n)}</span></li>`).join('');
+    .map(([t, n, k], i) => `<li style="--i:${i}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.welcome}</svg></div><div><time>${esc(t)}</time><span>${esc(n)}</span></div></li>`).join('');
+  const planSec = $('plan');
+  const planSeen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { planSec.classList.add('on'); planSeen.disconnect(); }
+  }), { threshold: 0.2 });
+  planSeen.observe(planSec);
   const fab = (list) => list
     .map(([f, n]) => `<li><img src="assets/dress/${esc(f)}" alt="" width="200" height="200" loading="lazy"><span>${esc(n)}</span></li>`).join('');
   $('dress-women').innerHTML = fab(CONFIG.dressWomen);
