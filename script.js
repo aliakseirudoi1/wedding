@@ -22,15 +22,18 @@ const CONFIG = {
 
   drinks: ['Шампанское', 'Белое вино', 'Красное вино', 'Водка', 'Коньяк', 'Виски', 'Только безалкогольные'],
 
-  palette: [
-    ['#3a2620', 'Эспрессо'], ['#4a2c20', 'Шоколадный'], ['#77452f', 'Мокко'],
-    ['#8a5a44', 'Какао'], ['#765440', 'Кофейный'], ['#6e4129', 'Каштановый'],
-    ['#a68b7c', 'Тауп'], ['#a28a77', 'Грейдж'], ['#dcb592', 'Песочный'],
-    ['#e6c8a6', 'Бежевый'], ['#b07d7a', 'Пыльная роза'], ['#e6c0b8', 'Розовый нюд'],
-    ['#c79a8e', 'Пудровый'], ['#a07d80', 'Пыльная сирень'], ['#a88f93', 'Лавандовый'],
-    ['#5e3a3a', 'Сливовый'], ['#5e2a2a', 'Винный'], ['#3e1a19', 'Бордовый'],
-    ['#6b6545', 'Оливковый'], ['#7f7d62', 'Шалфей'], ['#3f3a2c', 'Лесной'],
-    ['#7d675c', 'Серо-коричневый'], ['#a57465', 'Мокка-розовый'], ['#957b80', 'Пыльный фиолетовый'],
+  // Дресс-код: кружки тканей из папки assets/dress
+  dressWomen: [
+    ['w1-pearl.jpg', 'Жемчужный'],
+    ['w2-champagne.jpg', 'Шампань'],
+    ['w3-caramel.jpg', 'Карамель'],
+    ['w4-chocolate.jpg', 'Шоколад'],
+    ['w5-rose.jpg', 'Пыльная роза'],
+  ],
+  dressMen: [
+    ['m1-ivory.jpg', 'Айвори'],
+    ['m2-chocolate.jpg', 'Шоколад'],
+    ['m3-black.jpg', 'Чёрный'],
   ],
 };
 
@@ -52,8 +55,10 @@ const CONFIG = {
   // План дня, палитра, напитки
   $('plan-list').innerHTML = CONFIG.plan
     .map(([t, n]) => `<li><span class="t">${esc(t)}</span><span class="n">${esc(n)}</span></li>`).join('');
-  $('palette').innerHTML = CONFIG.palette
-    .map(([c, n]) => `<li><i style="background:${esc(c)}"></i>${esc(n)}</li>`).join('');
+  const fab = (list) => list
+    .map(([f, n]) => `<li><img src="assets/dress/${esc(f)}" alt="" width="200" height="200" loading="lazy"><span>${esc(n)}</span></li>`).join('');
+  $('dress-women').innerHTML = fab(CONFIG.dressWomen);
+  $('dress-men').innerHTML = fab(CONFIG.dressMen);
   $('drinks').innerHTML = CONFIG.drinks
     .map((d, i) => `<label${i === CONFIG.drinks.length - 1 ? ' class="wide"' : ''}><input type="checkbox" name="drinks" id="drink-${i}" value="${esc(d)}"> ${esc(d)}</label>`).join('');
 
