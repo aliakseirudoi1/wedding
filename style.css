@@ -127,13 +127,27 @@ section > p { max-width: 42ch; }
 .small-tt span { font-size: 60px; }
 .mo { font-size: 40px; line-height: 1; color: var(--ac); margin-top: 8px; }
 
-/* Календарь */
-.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 2px; width: 100%; max-width: 340px; font-size: 14px; }
-.cal b { font-weight: 400; color: var(--mute); font-size: 12px; }
-.cal span { height: 36px; display: grid; place-items: center; position: relative; }
-.cal .hd { color: #fff; font-weight: 500; }
-.cal .hd svg { position: absolute; inset: 0; margin: auto; width: 40px; height: 40px; }
-.cal .hd em { position: relative; font-style: normal; }
+/* Приглашение и календарь */
+.inv { position: relative; overflow: hidden; gap: 18px; padding-top: 72px; }
+.leaves { position: absolute; top: -10px; right: -40px; width: 300px; opacity: .07; pointer-events: none; }
+.inv-title { margin: 0; font: 400 clamp(52px, 14vw, 64px)/1 var(--script); color: var(--ac); }
+.inv-text { font: 400 19px/1.5 var(--serif); color: var(--ink); max-width: 30ch; margin: 0; }
+.divider { display: flex; align-items: center; gap: 14px; color: var(--ac); width: 100%; max-width: 260px; margin: 10px 0 4px; }
+.divider span { flex: 1; height: 1px; background: currentColor; opacity: .5; transform: scaleX(0); transition: transform 1s ease .2s; }
+.divider span:first-child { transform-origin: right; } .divider span:last-child { transform-origin: left; }
+.divider svg { width: 20px; height: 19px; flex: none; }
+.inv-month { font: 400 clamp(44px, 12vw, 54px)/1 var(--script); color: var(--ac); margin-top: 6px; }
+.cal2 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100%; max-width: 340px; row-gap: 4px; font: 400 18px/1 var(--serif); color: var(--ink); }
+.cal2 b { font: 500 13px/1 var(--serif); color: var(--mute); padding-bottom: 10px; letter-spacing: .04em; }
+.cal2 span { height: 40px; display: grid; place-items: center; position: relative; }
+.cal2 .day { color: var(--ac); font-weight: 600; }
+.cal2 .day svg { position: absolute; inset: 0; margin: auto; width: 46px; height: 44px; overflow: visible; transform: translateY(2px); }
+.cal2 .day path { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.6s ease .6s; }
+.cal2 .day em { position: relative; font-style: normal; transform: translateY(-3px) scale(.6); opacity: 0; transition: transform .6s ease 1.8s, opacity .6s ease 1.8s; }
+.inv.on .divider span { transform: scaleX(1); }
+.inv.on .cal2 .day path { stroke-dashoffset: 0; }
+.inv.on .cal2 .day em { transform: translateY(-3px); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .divider span, .cal2 .day path, .cal2 .day em { transition: none; } }
 
 /* Место */
 .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; background: var(--cover); }

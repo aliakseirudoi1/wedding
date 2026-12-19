@@ -43,14 +43,20 @@ const CONFIG = {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const heart = '<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C6 21 1 15 1 9a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 6-5 12-15 20z" fill="var(--ac)"/></svg>';
 
-  // Календарь июля 2027, неделя с понедельника
+  // Календарь июля 2027, неделя с понедельника; сердце рисуется вокруг 24
   const first = (new Date(2027, 6, 1).getDay() + 6) % 7;
+  const ring = '<svg viewBox="0 0 32 30" aria-hidden="true"><path pathLength="100" d="M16 28C6.5 20.5 1.5 15 1.5 9.3a7 7 0 0 1 14.5-2.3 7 7 0 0 1 14.5 2.3C30.5 15 25.5 20.5 16 28z" fill="none" stroke="var(--ac)" stroke-width="1.3"/></svg>';
   $('cal').innerHTML =
     ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((d) => `<b>${d}</b>`).join('') +
     '<span></span>'.repeat(first) +
     Array.from({ length: 31 }, (_, i) => (i + 1 === 24
-      ? `<span class="hd">${heart}<em>24</em></span>`
+      ? `<span class="day">${ring}<em>24</em></span>`
       : `<span>${i + 1}</span>`)).join('');
+  const inv = $('invite');
+  const invSeen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { inv.classList.add('on'); invSeen.disconnect(); }
+  }), { threshold: 0.35 });
+  invSeen.observe(inv);
 
   // План дня, палитра, напитки
   $('plan-list').innerHTML = CONFIG.plan
