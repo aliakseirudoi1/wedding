@@ -84,6 +84,13 @@ const CONFIG = {
   $('drinks').innerHTML = CONFIG.drinks
     .map((d, i) => `<label${i === CONFIG.drinks.length - 1 ? ' class="wide"' : ''}><input type="checkbox" name="drinks" id="drink-${i}" value="${esc(d)}"> ${esc(d)}</label>`).join('');
 
+  // Фото площадки плавно отдаляется при прокрутке
+  const venue = $('place');
+  const venueSeen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { venue.classList.add('on'); venueSeen.disconnect(); }
+  }), { threshold: 0.25 });
+  venueSeen.observe(venue);
+
   // Карта
   if (CONFIG.mapUrl.startsWith('https://')) {
     const m = $('map-btn');

@@ -62,12 +62,13 @@
     <div class="cal2" id="cal" aria-label="Календарь на июль 2027, отмечено 24 июля"></div>
   </section>
 
-  <section id="place">
-    <h2 class="tt">Ждём вас<span>Место</span></h2>
-    <p class="sm">по адресу</p>
-    <p class="ghost">Название площадки и адрес добавим позже</p>
-    <img class="photo" src="assets/venue.jpg" alt="Площадка: дом среди сосен и газона" width="900" height="600" loading="lazy">
-    <a class="btn" id="map-btn" href="#place" aria-disabled="true">Открыть на карте</a>
+  <section id="place" class="venue">
+    <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11.3-6.5 11.3z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
+    <h2 class="venue-title">Место проведения</h2>
+    <p class="venue-name">«Название площадки»</p>
+    <p class="venue-addr">Адрес добавим позже</p>
+    <a class="pill" id="map-btn" href="#place" aria-disabled="true">Посмотреть на карте</a>
+    <div class="venue-photo"><img src="assets/venue.jpg" alt="Площадка: дом среди сосен и газона" width="900" height="600" loading="lazy"></div>
   </section>
 
   <section id="plan" class="dark">

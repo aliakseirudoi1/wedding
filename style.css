@@ -172,6 +172,29 @@ section > p { max-width: 42ch; }
 .btn:disabled { opacity: .6; cursor: progress; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
 
+/* Место проведения: фото переходит в тёмный «План дня» */
+section.venue { gap: 10px; padding-bottom: 0; border-bottom: 0; }
+.pin { width: 26px; height: 26px; fill: none; stroke: var(--ac); stroke-width: 1.2; margin-bottom: 2px; }
+.venue-title { margin: 0 0 6px; font: 400 clamp(46px, 12.5vw, 58px)/1.05 var(--script); color: var(--ac); }
+.venue-name { margin: 0; font: 500 22px/1.3 var(--serif); color: var(--ink); }
+.venue-addr { margin: 0; font: 400 18px/1.4 var(--serif); color: var(--mute); }
+.pill { margin-top: 14px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 30px; border-radius: 999px;
+  background: #2a201b; color: #f1e7dc; text-decoration: none; font: 500 13px/1 var(--serif); letter-spacing: .16em; text-transform: uppercase; transition: background .3s, transform .3s; }
+.pill:hover { background: var(--ac); transform: translateY(-1px); }
+.pill[aria-disabled=true] { opacity: .55; cursor: default; }
+.pill[aria-disabled=true]:hover { background: #2a201b; transform: none; }
+.venue-photo { position: relative; align-self: stretch; margin: 34px calc(-1 * max(20px, env(safe-area-inset-left))) 0; height: 420px; overflow: hidden; }
+.venue-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.1); transition: transform 2.4s ease-out; }
+.venue-photo::before, .venue-photo::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.venue-photo::before { top: 0; height: 70px; background: linear-gradient(var(--paper), #fbf7f100); }
+.venue-photo::after { bottom: 0; height: 150px; background: linear-gradient(#2a201b00, #2a201b); }
+section.venue.on .venue-photo img { transform: none; }
+.venue + section.dark .edge.top { display: none; }
+.venue + section.dark { padding-top: 40px; }
+.venue + section.dark::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(#2a201b, #2a201b00); pointer-events: none; }
+@media (min-width: 960px) { .venue-photo { margin: 40px -48px 0; height: 460px; } }
+@media (prefers-reduced-motion: reduce) { .venue-photo img { transition: none; transform: none; } }
+
 /* План дня: тёмный блок с фото и линией */
 section:has(+ section.dark) { border-bottom: 0; }
 section.dark { position: relative; isolation: isolate; overflow: hidden; border-bottom: 0;
@@ -257,6 +280,7 @@ section.dark.on .tl2 li { opacity: 1; transform: none; }
 /* Плавное появление блоков при прокрутке */
 .js section { transition: opacity .8s ease, transform .8s ease; }
 .js section.pre { opacity: 0; transform: translateY(24px); }
+.js section.dark.pre { opacity: 1; transform: none; }
 
 /* Ноутбук и компьютер: обложка слева, содержимое справа */
 @media (min-width: 960px) {
