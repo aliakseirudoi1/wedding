@@ -98,6 +98,13 @@ const CONFIG = {
   }), { threshold: 0.3 });
   dressSeen.observe(dress);
 
+  // Строки «Деталей» проявляются по очереди
+  const det = $('details');
+  const detSeen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { det.classList.add('on'); detSeen.disconnect(); }
+  }), { threshold: 0.25 });
+  detSeen.observe(det);
+
   // Карта
   if (CONFIG.mapUrl.startsWith('https://')) {
     const m = $('map-btn');

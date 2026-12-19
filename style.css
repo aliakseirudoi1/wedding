@@ -242,6 +242,25 @@ section.dc.on .fab2 li { opacity: 1; transform: none; }
 @media (min-width: 960px) { .fab2 { gap: 16px; } .fab2 li { width: 72px; } .fab2 img { width: 72px; height: 72px; } }
 @media (prefers-reduced-motion: reduce) { .fab2 li { transition: none; opacity: 1; transform: none; } }
 
+
+/* Детали: организатор, пожелания, фото */
+section.det { gap: 18px; padding-bottom: 76px; }
+@media (min-width: 960px) { .det-photo { margin: 20px -56px -92px; height: 480px; } }
+.det-photo { position: relative; align-self: stretch; margin: 16px -28px -76px; height: 430px; overflow: hidden; }
+.det-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+
+.det-text { margin: 0; max-width: 32ch; font: 400 18px/1.45 var(--serif); color: #e8dccf; }
+.det-contact { display: flex; align-items: center; gap: 14px; }
+.det-ic { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #f1e7dc66; display: grid; place-items: center; background: #2a201bcc; }
+.det-ic svg { width: 20px; height: 20px; fill: none; stroke: #f1e7dc; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.det-contact strong { display: block; font: 500 18px/1.2 var(--serif); color: #f1e7dc; }
+.det-contact small { display: block; margin-top: 4px; font: italic 400 15px/1.3 var(--serif); color: #cdbcab; }
+.det-line { width: 60px; height: 1px; background: #f1e7dc55; }
+.det > *:not(.edge):not(.det-photo) { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
+.det > :nth-child(4) { transition-delay: .15s; } .det > :nth-child(5) { transition-delay: .3s; } .det > :nth-child(6) { transition-delay: .4s; } .det > :nth-child(7) { transition-delay: .5s; }
+.det.on > *:not(.edge):not(.det-photo) { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .det > * { transition: none; opacity: 1; transform: none; } }
+
 /* Анкета */
 .f { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 22px; font-size: 15px; }
 .f fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
