@@ -1,7 +1,7 @@
 // ===== Настройки сайта: всё, что будем дополнять, лежит здесь =====
 const CONFIG = {
   // Ссылка на веб-приложение Google Apps Script (см. README). Пока пусто, анкета работает в демо-режиме.
-  rsvpUrl: '',
+  rsvpUrl: 'https://script.google.com/macros/s/AKfycbzP1J1J0VaXtsQljfGvkDtH0iqIUvqjC5NJQ6Hb_OLtVvAtlGUdFpAI0TD0YK7T6S6DkQ/exec',
 
   // Начало торжества. +03:00 — московское время.
   start: '2027-07-24T14:00:00+03:00',
