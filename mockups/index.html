@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Макеты свадебного сайта</title>
-<meta name="claude:search" content="Макеты свадебного сайта-приглашения: экраны мобильной версии в рамках телефона и вид на компьютере. Светлый нежный стиль с рукописными именами, календарём с сердечком, планом дня, дресс-кодом, анкетой гостя и таймером. Можно переключать цвет акцента. Похоже на электронное приглашение на свадьбу.">
+<meta name="claude:search" content="Макеты свадебного сайта-приглашения: экраны мобильной версии в рамках телефона и вид на компьютере. Светлый нежный стиль с рукописными именами, календарём с сердечком, планом дня, дресс-кодом с палитрой шоколадных и пудровых оттенков, анкетой гостя и таймером. Можно переключать цвет акцента. Похоже на электронное приглашение на свадьбу.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -57,6 +57,10 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:12px}
 .tl .h{color:var(--ac);font-size:12px;line-height:1;margin:6px 0}
 .scroll-y{overflow-y:auto;scrollbar-width:none}.scroll-y::-webkit-scrollbar{display:none}
 .tl .t{font-size:26px}.tl .h{margin:2px 0}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;width:100%}
+.pg div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;line-height:1.2;color:var(--mute)}
+.pg i{width:44px;height:44px;border-radius:50%;display:block;border:1px solid #0001}
+.men{margin:6px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.45}
 .sw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .sw i{width:40px;height:40px;border-radius:50%;display:block;border:1px solid #0001}
 .f{width:100%;text-align:left;display:flex;flex-direction:column;gap:10px;font-size:13px}
@@ -158,15 +162,15 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:12px}
       <div class="ghost" style="font-size:14px">программа для примера</div>
     </div></div><figcaption>4. План дня (листается внутри экрана)</figcaption></figure>
 
-    <figure><div class="ph"><div class="sc" style="justify-content:center">
+    <figure><div class="ph"><div class="sc scroll-y">
       <div class="tt">Дресс-код<span>Палитра</span></div>
-      <p class="ghost" style="margin:0">Пожелания по нарядам добавим позже</p>
-      <p class="sm" style="margin:0">Будем рады, если вы поддержите цветовую гамму нашего праздника:</p>
-      <div class="sw"><i style="background:#f3ede6"></i><i style="background:#e7d3cf"></i><i style="background:#d7c4b0"></i><i style="background:#b9bfae"></i><i style="background:#8c7b72"></i></div>
-      <div class="ghost" style="font-size:14px">палитра для примера</div>
-      <div class="tt" style="margin-top:30px">Детали<span>Детали</span></div>
-      <p class="sm" style="margin:0">Сюда можно добавить пожелания про цветы, подарки или детей. Пока заглушка.</p>
-    </div></div><figcaption>5. Дресс-код (заглушка)</figcaption></figure>
+      <p class="sm" style="margin:0">Будем рады, если в своих нарядах вы поддержите палитру нашего праздника</p>
+      <div class="script mo" style="font-size:30px">Chocolate &amp; Champagne</div>
+      <div class="pg" data-pal></div>
+      <p class="men">Мужчинам допустимы чёрные брюки и белая рубашка</p>
+      <div class="tt" style="margin-top:20px">Детали<span>Детали</span></div>
+      <p class="ghost" style="margin:0;font-size:15px">Пожелания про цветы и подарки добавим позже</p>
+    </div></div><figcaption>5. Дресс-код (листается внутри экрана)</figcaption></figure>
 
     <figure><div class="ph"><div class="sc">
       <div class="tt">Анкета<span>Анкета</span></div>
@@ -241,6 +245,9 @@ figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:12px}
 
   const plan = [['14:00','Велком-зона'],['14:30','Свадебная церемония'],['15:00','Фото с гостями и подарки'],['15:30','Банкет и программа'],['16:00','Лаунж-зоны и бар'],['21:00','Торт'],['22:00','События на закате'],['22:30','Танцы и диджей']];
   document.querySelector('[data-plan]').innerHTML = plan.map(([t, n]) => `<div class="t">${t}</div><div class="n">${n}</div>`).join('<div class="h">♥</div>');
+
+  const pal = [['#3a2620','Эспрессо'],['#4a2c20','Шоколадный'],['#77452f','Мокко'],['#8a5a44','Какао'],['#765440','Кофейный'],['#6e4129','Каштановый'],['#a68b7c','Тауп'],['#a28a77','Грейдж'],['#dcb592','Песочный'],['#e6c8a6','Бежевый'],['#b07d7a','Пыльная роза'],['#e6c0b8','Розовый нюд'],['#c79a8e','Пудровый'],['#a07d80','Пыльная сирень'],['#a88f93','Лавандовый'],['#5e3a3a','Сливовый'],['#5e2a2a','Винный'],['#3e1a19','Бордовый'],['#6b6545','Оливковый'],['#7f7d62','Шалфей'],['#3f3a2c','Лесной'],['#7d675c','Серо-коричневый'],['#a57465','Мокка-розовый'],['#957b80','Пыльный фиолетовый']];
+  document.querySelector('[data-pal]').innerHTML = pal.map(([c, n]) => `<div><i style="background:${c}"></i>${n}</div>`).join('');
 
   const cd = document.querySelector('[data-cd]');
   const units = ['дней','часов','минут','секунд'];
