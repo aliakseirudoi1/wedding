@@ -91,6 +91,13 @@ const CONFIG = {
   }), { threshold: 0.25 });
   venueSeen.observe(venue);
 
+  // Кружки тканей появляются по очереди
+  const dress = $('dress');
+  const dressSeen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { dress.classList.add('on'); dressSeen.disconnect(); }
+  }), { threshold: 0.3 });
+  dressSeen.observe(dress);
+
   // Карта
   if (CONFIG.mapUrl.startsWith('https://')) {
     const m = $('map-btn');
