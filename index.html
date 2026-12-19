@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Алексей и Александра · 24 июля 2027</title>
+<meta name="description" content="Приглашение на свадьбу Алексея и Александры 24 июля 2027 года">
+<meta property="og:title" content="Алексей и Александра · 24 июля 2027">
+<meta property="og:description" content="Приглашаем вас на нашу свадьбу">
+<meta name="theme-color" content="#fffdfb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="cover" id="top">
+  <div class="cover-in">
+    <div class="sm">Приглашение на свадьбу</div>
+    <svg class="rings" viewBox="0 0 190 120" aria-hidden="true">
+      <path d="M18 104c22-4 34-18 40-38M30 100c-4-8-12-10-18-8M40 94c0-9-6-14-12-15M50 84c2-8-2-14-8-17" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M172 104c-22-4-34-18-40-38M160 100c4-8 12-10 18-8M150 94c0-9 6-14 12-15M140 84c-2-8 2-14 8-17" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="78" cy="68" r="30" fill="none" stroke="var(--ac)" stroke-width="2.4"/>
+      <circle cx="112" cy="68" r="30" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+      <path d="M78 38l-7-9 7-8 7 8z" fill="var(--cover)" stroke="var(--ac)" stroke-width="1.6"/>
+    </svg>
+    <h1><span class="script names">Алексей</span><span class="script amp">&amp;</span><span class="script names">Александра</span></h1>
+    <div class="date">24 · 07 · 2027</div>
+    <a class="down sm" href="#invite">Листайте вниз
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </div>
+</aside>
+
+<main>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#invite">Приглашение</a>
+    <a href="#place">Место</a>
+    <a href="#plan">План дня</a>
+    <a href="#dress">Дресс-код</a>
+    <a href="#rsvp">Анкета</a>
+  </nav>
+
+  <section id="invite">
+    <div class="date small">24 июля 2027</div>
+    <h2 class="tt">Дорогие друзья<span>Друзья</span></h2>
+    <p>Мы рады пригласить вас разделить с нами один из самых важных дней в нашей жизни — день нашей свадьбы.</p>
+    <p>Будем счастливы видеть вас среди самых близких гостей!</p>
+    <div class="script mo">Июль 2027</div>
+    <div class="cal" id="cal" aria-label="Календарь на июль 2027, отмечено 24 июля"></div>
+  </section>
+
+  <section id="place">
+    <h2 class="tt">Ждём вас<span>Место</span></h2>
+    <p class="sm">по адресу</p>
+    <p class="ghost">Название площадки и адрес добавим позже</p>
+    <img class="photo" src="assets/venue.jpg" alt="Площадка: дом среди сосен и газона" width="900" height="600" loading="lazy">
+    <a class="btn" id="map-btn" href="#place" aria-disabled="true">Открыть на карте</a>
+  </section>
+
+  <section id="plan">
+    <h2 class="tt">План дня<span>Тайминг</span></h2>
+    <ol class="tl" id="plan-list"></ol>
+  </section>
+
+  <section id="dress">
+    <h2 class="tt">Дресс-код<span>Палитра</span></h2>
+    <p>Будем рады, если в своих нарядах вы поддержите палитру нашего праздника</p>
+    <div class="script mo">Chocolate &amp; Champagne</div>
+    <ul class="pg" id="palette"></ul>
+    <p class="men">Мужчинам допустимы чёрные брюки и белая рубашка</p>
+    <h3 class="tt small-tt">Детали<span>Детали</span></h3>
+    <p class="ghost">Пожелания про цветы и подарки добавим позже</p>
+  </section>
+
+  <section id="rsvp">
+    <h2 class="tt">Анкета<span>Анкета</span></h2>
+    <p>Пожалуйста, ответьте до <span class="ghost">даты, которую уточним</span></p>
+    <form class="f" id="rsvp-form" novalidate>
+      <label class="field">
+        <span class="q">Ваше имя и фамилия</span>
+        <input type="text" id="g-name" name="name" autocomplete="name" required>
+      </label>
+      <fieldset>
+        <legend class="q">Сможете ли вы прийти?</legend>
+        <label><input type="radio" name="attend" id="come-yes" value="Да"> С радостью приду</label>
+        <label><input type="radio" name="attend" id="come-no" value="Нет"> К сожалению, не смогу</label>
+      </fieldset>
+      <fieldset id="drinks-box">
+        <legend class="q">Что предпочитаете из напитков?</legend>
+        <div class="dr" id="drinks"></div>
+      </fieldset>
+      <button class="btn fill" type="submit" id="send">Отправить</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="final">
+    <p class="sm">Мы станем семьёй через</p>
+    <div class="cd" id="countdown"></div>
+    <h2 class="tt">Организатор<span>Вопросы</span></h2>
+    <p>По всем вопросам в день свадьбы обращайтесь к нашему организатору</p>
+    <p class="ghost">Имя и контакт добавим позже</p>
+    <div class="script bye">До встречи!</div>
+    <p class="sm">Алексей и Александра</p>
+  </section>
+</main>
+
+<button class="mus" id="music" type="button" aria-label="Включить музыку" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+<audio id="audio" src="assets/music.mp3" preload="none" loop></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
