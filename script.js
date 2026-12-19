@@ -142,6 +142,17 @@ const CONFIG = {
     mus.setAttribute('aria-label', on ? 'Выключить музыку' : 'Включить музыку');
   });
 
+  // Меню
+  const burger = $('burger');
+  const setMenu = (on) => {
+    document.body.classList.toggle('menu-open', on);
+    burger.setAttribute('aria-expanded', on);
+    burger.setAttribute('aria-label', on ? 'Закрыть меню' : 'Открыть меню');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
   // Плавное появление разделов и подсветка пункта меню
   const sections = [...document.querySelectorAll('main section')];
   const links = [...document.querySelectorAll('.nav a')];
