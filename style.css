@@ -257,6 +257,8 @@ section.det { gap: 18px; padding-bottom: 76px; }
 .det-ic svg { width: 20px; height: 20px; fill: none; stroke: #f1e7dc; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
 .det-contact strong { display: block; font: 500 18px/1.2 var(--serif); color: #f1e7dc; }
 .det-contact small { display: block; margin-top: 4px; font: italic 400 15px/1.3 var(--serif); color: #cdbcab; }
+.gift-title { margin: 0; font: 500 24px/1.2 var(--serif); color: #f1e7dc; }
+.gift-list { display: grid; gap: 16px; justify-items: start; text-align: left; }
 .det-line { width: 60px; height: 1px; background: #f1e7dc55; }
 .det > *:not(.edge):not(.det-photo) { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
 .det > :nth-child(4) { transition-delay: .15s; } .det > :nth-child(5) { transition-delay: .3s; } .det > :nth-child(6) { transition-delay: .4s; } .det > :nth-child(7) { transition-delay: .5s; }
