@@ -300,6 +300,8 @@ section.rs { gap: 10px; }
 .rs-own { width: 100%; }
 .rs-own[hidden] { display: none; }
 .rs-own input { height: 46px; font-size: 17px; }
+.rs-change { margin: 0 auto; padding-top: 18px; max-width: 30ch; border-top: 1px solid #d9c9b6; font: 400 17px/1.45 var(--serif); color: var(--mute); text-align: center; text-wrap: balance; }
+.rs-change strong { display: block; font: 500 19px/1.3 var(--serif); color: var(--ac); }
 .rs-form .msg { margin: -6px 0 0; font: italic 400 18px/1.4 var(--serif); }
 
 /* Таймер */
